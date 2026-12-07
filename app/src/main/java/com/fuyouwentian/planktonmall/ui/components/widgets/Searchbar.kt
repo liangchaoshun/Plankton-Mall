@@ -48,7 +48,7 @@ fun Searchbar(
     placeholder: String = "请输入搜索内容",
     onValueChangeEvent: (String) -> Unit = {},
     onSearch: (String) -> Unit = {},
-    height: Dp = 40.dp,
+    height: Dp = 35.dp,
     borderWidth: Dp = 1.dp,
     borderColor: Color = MaterialTheme.colorScheme.outline,
     borderShape: Shape = RoundedCornerShape(dimensionResource(R.dimen.padding_small)),
@@ -133,7 +133,7 @@ fun Searchbar(
                 Button(
                     onClick = { onSearch(query) },
                     modifier = Modifier
-                        .padding(dimensionResource(R.dimen.padding_small))
+                        .padding(5.dp)
                         .fillMaxHeight()
                         .width(40.dp),
                     shape = RoundedCornerShape(5.dp),

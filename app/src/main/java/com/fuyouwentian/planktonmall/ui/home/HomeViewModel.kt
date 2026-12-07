@@ -51,8 +51,8 @@ class HomeViewModel @Inject constructor(
     val updateTimestamp = _updateTimestamp.asStateFlow()
 
     // 初始化加载/下拉刷新页面
-    fun loadHomeData(isRefresh: Boolean = false) {
-        if (!isRefresh && hasLoadedOnce) return
+    fun loadHomeData(isRefresh: Boolean = false, isRetry: Boolean = false) {
+        if (!isRefresh && !isRetry && hasLoadedOnce) return
         hasLoadedOnce = true
         val id = ++requestId
         currentJob?.cancel() // 重置
@@ -63,7 +63,7 @@ class HomeViewModel @Inject constructor(
                 it.copy(
                     carouselData = if (isRefresh) it.carouselData else emptyList(),
                     recommendProducts = if (isRefresh) it.recommendProducts else emptyList(),
-                    loading = !isRefresh,
+                    loading = !isRefresh || isRetry,
                     loadingMore = false,
                     hasMore = true,
                     exceptionInfo = null,

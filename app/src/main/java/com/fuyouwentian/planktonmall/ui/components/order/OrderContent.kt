@@ -247,7 +247,7 @@ fun LazyColumnItem(
                         horizontalAlignment = Alignment.End
                     ) {
                         Text(
-                            text = "￥${order.goodsPrice}",
+                            text = "¥${order.goodsPrice}",
                             color = Color(0xFF333333),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold
@@ -290,7 +290,7 @@ fun LazyColumnItem(
                                     )
                                     Spacer(modifier = Modifier.width(2.dp))
                                     Text(
-                                        text = "￥${order.actualPay}",
+                                        text = "¥${order.actualPay}",
                                         color = Color(0xFF333333),
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.Bold

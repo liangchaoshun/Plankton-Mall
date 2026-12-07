@@ -396,7 +396,7 @@ fun LazyColumnItem(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "￥${favor.goodsPrice}",
+                        text = "¥${favor.goodsPrice}",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color.Red

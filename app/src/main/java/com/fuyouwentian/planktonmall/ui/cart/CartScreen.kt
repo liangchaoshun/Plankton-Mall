@@ -693,7 +693,7 @@ fun SettleColumn(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(30.dp)
+            .heightIn(20.dp)
             .background(Color(0xFFDDE3E9))
     ) {
         Row(
@@ -701,8 +701,8 @@ fun SettleColumn(
                 .padding(
                     start = 0.dp,
                     end = dimensionResource(R.dimen.padding_small),
-                    top = 2.dp,
-                    bottom = 2.dp
+                    top = 8.dp,
+                    bottom = 8.dp
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -712,22 +712,24 @@ fun SettleColumn(
                     someSelected -> ToggleableState.Indeterminate
                     else -> ToggleableState.Off
                 },
+                modifier = Modifier.size(30.dp).offset(x = 10.dp), // 偏移，抵消 M3 默认的边距
                 onClick = onToggleSelectAll
             )
             Text(
                 text = "全选",
+                modifier = Modifier.padding(start = 10.dp),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = "￥$grandTotal",
+                text = "¥$grandTotal",
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.Red
             )
             Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_small)))
             Button(
-                modifier = Modifier.width(100.dp),
+                modifier = Modifier.size(width = 70.dp, height = 30.dp),
                 enabled = !committing,
                 onClick = {
                     if (anySelected) {
@@ -755,8 +757,8 @@ fun SettleColumn(
                 } else {
                     Text(
                         text = "去结算",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
             }

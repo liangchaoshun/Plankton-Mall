@@ -231,7 +231,7 @@ fun DetailContent(
                 //.statusBarsPadding()
                 .padding(start = 16.dp, top = 16.dp)
                 .align(Alignment.TopStart)
-                .background(Color.Gray.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+                .background(Color.Gray.copy(alpha = 0.8f), RoundedCornerShape(5.dp))
                 .size(width = 30.dp, height = 28.dp)
         ) {
             Icon(

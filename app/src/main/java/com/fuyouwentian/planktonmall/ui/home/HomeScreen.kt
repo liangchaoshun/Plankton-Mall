@@ -101,9 +101,9 @@ fun HomeScreen(
         Searchbar(
             query = searchQuery,
             onValueChangeEvent = { searchQuery = it },
+            borderColor = Color.Red,
             onSearch = onSearch
         )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
         when {
             uiState.loading -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -126,7 +126,7 @@ fun HomeScreen(
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_small)))
-                    TextButton(onClick = viewModel::loadHomeData) {
+                    TextButton(onClick = { viewModel.loadHomeData(isRetry = true) }) {
                         Text(
                             text = "重试",
                             color = MaterialTheme.colorScheme.primary,
@@ -154,7 +154,7 @@ fun HomeScreen(
                         )
                         Spacer(Modifier.width(5.dp))
                         Text(
-                            text = "本应用所使用的商品信息，来源于网络，仅用于学习",
+                            text = "本应用所使用的商品信息，来源于网络，仅用于学习交流",
                             color = Color(0xFFFF6B00),
                             style = MaterialTheme.typography.labelSmall,
                         )
@@ -259,7 +259,7 @@ fun ProductCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "￥${product.price}",
+                    text = "¥${product.price}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color.Red

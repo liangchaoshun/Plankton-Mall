@@ -76,6 +76,10 @@
 - 待优化：下拉刷新页面、上滑加载更多的功能，没完全测试，主页的列表这两个功能完善的比较好，其他页面可参考主页，或者其他更好的方案；
 - 上滑加载更多，目前是分页请求服务器返回数据后拼接，应该使用更规范的方案 >> [Compose 上滑加载更多](https://chat.deepseek.com/share/pbw0ux3kc5ur844bo1)；
 - 路由 `NavHost` 和 `Navigation` 遇到一些莫名其妙的坑，本项目的路由方案可进一步优化；
+- 人民币和日元的符号：
+  - [符号相似的原因 - DeepSeek](https://chat.deepseek.com/share/y8bmp2giksei0airmb)
+  - [Android 货币符号相似容易混淆 - Qianwen](https://qianwen.my.cn/share/chat/0f4a9add291f45b581b904d9a8370ae3?lang=zh-CN)
+- [Material3 版本 - DeepSeek](https://chat.deepseek.com/share/6w5q1vjeytnn8vfe1t)
 
 #### 效果
 
